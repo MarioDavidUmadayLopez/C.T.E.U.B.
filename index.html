@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#7b0000">
+  <meta name="theme-color" content="#0a1226">
 
   <!-- SEO -->
   <title>CTEUB | Confederación de Trabajadores de Educación Urbana de Bolivia</title>
@@ -44,16 +44,16 @@
     :root {
       --header-height: 88px;
 
-      --hero-bg1: #7b0000;
-      --hero-bg2: #a50000;
-      --hero-bg3: #c40000;
-      --hero-bg4: #d36b2c;
+      --hero-bg1: #060b1a;
+      --hero-bg2: #0f1b3a;
+      --hero-bg3: #3a0d1d;
+      --hero-bg4: #6b1a2c;
 
-      --gold: #d4af37;
-      --btn-bg: #ffd700;
-      --btn-hover-bg: #e5c300;
-      --red: #e30613;
-      --dark: #0b0b0b;
+      --gold: #c9a961;
+      --btn-bg: #d9bc72;
+      --btn-hover-bg: #c4a55c;
+      --red: #8c1d2f;
+      --dark: #070b14;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -187,8 +187,8 @@
       transition: background .3s, color .3s;
     }
     .submenu li a:hover {
-      background: linear-gradient(90deg, rgba(255,215,0,.15), rgba(255,215,0,.35));
-      color: #ffd700;
+      background: linear-gradient(90deg, rgba(201,169,97,.12), rgba(201,169,97,.3));
+      color: #e6c987;
     }
 
     /* Botón "Más" */
@@ -226,7 +226,7 @@
     .compulsas-wrapper { position: relative; }
     .compulsas-btn {
       display: flex; align-items: center; gap: 6px;
-      background: linear-gradient(135deg, #d4af37, #b08b2e);
+      background: linear-gradient(135deg, #dcc07a, #a8873f);
       color: #111; font-weight: 700; font-size: 15px; font-family: inherit;
       border: none; border-radius: 999px;
       padding: 10px 18px; cursor: pointer;
@@ -253,7 +253,7 @@
       text-decoration: none;
       transition: background .25s ease;
     }
-    .compulsas-menu li a:hover { background: rgba(187, 168, 168, .6); }
+    .compulsas-menu li a:hover { background: rgba(201, 169, 97, .35); }
 
     /* Estados abiertos */
     .more-wrapper.is-open .more-menu,
@@ -280,7 +280,7 @@
       gap: 5px;
       width: 42px; height: 42px;
       background: rgba(0, 0, 0, .8);
-      border: 2px solid #5a2a2a;
+      border: 2px solid #3a4560;
       border-radius: 8px;
       padding: 0 8px;
       cursor: pointer;
@@ -355,13 +355,13 @@
       background: var(--btn-bg);
       border-radius: 50px;
       text-decoration: none;
-      box-shadow: 0 6px 22px rgba(255, 215, 0, .45);
+      box-shadow: 0 6px 22px rgba(201, 169, 97, .4);
       transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
     }
     .hero-btn:hover {
       background: var(--btn-hover-bg);
       transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(255, 215, 0, .65);
+      box-shadow: 0 10px 28px rgba(201, 169, 97, .6);
     }
     .hero-btn.ghost {
       background: transparent; color: #fff;
@@ -372,7 +372,7 @@
 
     /* Franja de último comunicado */
     .alert-strip {
-      background: #1a0000;
+      background: #0d1424;
       border-bottom: 1px solid rgba(255,255,255,.08);
       padding: 12px 24px;
       text-align: center;
@@ -391,7 +391,7 @@
     /* =====================================================
        4. TRÁMITES RÁPIDOS
     ===================================================== */
-    .quick { background: #101010; padding: 70px 40px; }
+    .quick { background: #0b101c; padding: 70px 40px; }
     .quick-grid {
       max-width: 1400px; margin: 0 auto;
       display: grid; gap: 20px;
@@ -399,8 +399,8 @@
     }
     .quick-card {
       display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-      background: #171717;
-      border: 1px solid rgba(255,255,255,.08);
+      background: #101828;
+      border: 1px solid rgba(201,169,97,.15);
       border-top: 4px solid var(--gold);
       border-radius: 14px;
       padding: 22px;
@@ -438,7 +438,7 @@
       overflow-y: auto;
     }
     .archive-title {
-      background: #111;
+      background: #0e1626;
       padding: 12px 16px;
       font-size: 16px; font-weight: 700;
       margin-bottom: 16px;
@@ -449,7 +449,7 @@
       list-style: none; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
       font-size: 15px; font-weight: 700;
-      padding: 12px; color: var(--red);
+      padding: 12px; color: var(--gold);
     }
     .archive-year::-webkit-details-marker { display: none; }
     .archive-year::after { content: "▾"; transition: transform .25s ease; }
@@ -498,7 +498,7 @@
     .news-grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
     .news-card {
-      background: #111;
+      background: #0e1626;
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 8px 25px rgba(0,0,0,.4);
@@ -506,13 +506,13 @@
       transition: transform .25s ease, box-shadow .25s ease;
     }
     .news-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,.6); }
-    .news-card img { width: 100%; height: 180px; object-fit: cover; }
+    .news-card img { width: 100%; height: auto; display: block; }
     .news-card.no-img::before {
       content: ""; display: block; height: 180px;
       background: linear-gradient(120deg, var(--hero-bg1), var(--hero-bg3), var(--hero-bg4));
     }
     .news-info { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-    .news-info .category { font-size: 12px; color: #ffd700; font-weight: 700; margin-right: 10px; text-transform: uppercase; }
+    .news-info .category { font-size: 12px; color: #d9bc72; font-weight: 700; margin-right: 10px; text-transform: uppercase; }
     .news-info .date { font-size: 12px; color: #aaa; }
     .news-info h3 { margin-top: 10px; font-size: 18px; color: #fff; }
     .news-info p {
@@ -528,7 +528,7 @@
     .news-empty {
       grid-column: 1 / -1;
       text-align: center; padding: 50px 20px;
-      background: #111; border: 1px dashed rgba(255,255,255,.2);
+      background: #0e1626; border: 1px dashed rgba(255,255,255,.2);
       border-radius: 12px; color: #aaa;
     }
     .more-news { text-align: center; margin-top: 28px; }
@@ -546,12 +546,12 @@
     .afiliados {
       position: relative;
       padding: 5rem 2rem;
-      background: linear-gradient(135deg, #c29d26c2, #680606);
+      background: linear-gradient(135deg, #0f1b3a, #3a0d1d);
       overflow: hidden;
       color: #adb6be;
     }
     .afiliados .section-title { color: #fff; }
-    .afiliados .section-title::after { background: #fff; }
+    .afiliados .section-title::after { background: var(--gold); }
 
     .afiliados-search { max-width: 380px; margin: 0 auto 2.5rem; }
     .afiliados-search input { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.3); }
@@ -574,7 +574,7 @@
       width: 0; height: 2px; background-color: currentColor;
       transition: width .3s ease;
     }
-    .afiliados-grid li a:hover span { color: #070414; }
+    .afiliados-grid li a:hover span { color: #e6c987; }
     .afiliados-grid li a:hover span::after { width: 100%; }
     .afiliados-grid li .sin-enlace span { opacity: .85; cursor: default; }
     .afiliados-empty { text-align: center; color: #fff; display: none; }
@@ -583,12 +583,12 @@
       margin-top: 3rem; text-align: center;
       color: #fff; font-size: 1.1rem; letter-spacing: 1px;
     }
-    .afiliados-footer strong { color: #ffd700; }
+    .afiliados-footer strong { color: #d9bc72; }
 
     /* =====================================================
        7. CONTACTO
     ===================================================== */
-    .contact { background: #101010; padding: 80px 40px; }
+    .contact { background: #0b101c; padding: 80px 40px; }
     .contact-wrap {
       max-width: 1100px; margin: 0 auto;
       display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px;
@@ -597,18 +597,18 @@
     .contact-info p { color: #bbb; margin-bottom: 18px; }
     .contact-info a.wa {
       display: inline-flex; align-items: center; gap: 10px;
-      background: #25D366; color: #06240f; font-weight: 700;
+      background: var(--btn-bg); color: #111; font-weight: 700;
       text-decoration: none; padding: 12px 22px; border-radius: 999px;
     }
     .contact-form {
-      background: #171717; border: 1px solid rgba(255,255,255,.08);
+      background: #101828; border: 1px solid rgba(201,169,97,.15);
       border-radius: 14px; padding: 26px;
       display: grid; gap: 14px;
     }
     .contact-form label { font-size: 14px; color: #ccc; display: grid; gap: 6px; }
     .contact-form input, .contact-form select, .contact-form textarea {
       width: 100%; padding: 11px 14px;
-      background: #0f0f0f; color: #fff;
+      background: #080d18; color: #fff;
       border: 1px solid rgba(255,255,255,.18);
       border-radius: 10px; font-size: 15px; font-family: inherit;
     }
@@ -619,23 +619,6 @@
     }
     .contact-form button:hover { background: var(--btn-hover-bg); }
     .contact-form .hint { font-size: 12px; color: #888; }
-
-    /* =====================================================
-       8. BOTONES FLOTANTES
-    ===================================================== */
-    .float-btn {
-      position: fixed; right: 22px;
-      width: 52px; height: 52px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px; text-decoration: none; border: none; cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,0,0,.5);
-      z-index: 900;
-      transition: transform .25s ease, opacity .25s ease;
-    }
-    .float-btn:hover { transform: scale(1.1); }
-    .float-wa { bottom: 22px; background: #25D366; color: #fff; }
-    .float-top { bottom: 86px; background: #333; color: #fff; opacity: 0; pointer-events: none; }
-    .float-top.show { opacity: 1; pointer-events: auto; }
 
     /* =====================================================
        9. FOOTER (diseño conservado)
@@ -767,7 +750,7 @@
           <li class="menu-item has-submenu">
             <a href="escalafon.html">Escalafón</a>
             <ul class="submenu">
-              <li><a href="escalafon1.html">Ascenso de Categoría</a></li>
+              <li><a href="escalafon1.html">Aportes Voluntarios</a></li>
               <li><a href="escalafon2.html">Normativas</a></li>
               <li><a href="escalafon3.html">Guía de Trámites</a></li>
               <li><a href="escalafon4.html">Boletín</a></li>
@@ -786,7 +769,6 @@
           <li class="menu-item has-submenu">
             <a href="documentos.html">Documentos</a>
             <ul class="submenu">
-              <li><a href="documentos1.html">Comunicados</a></li>
               <li><a href="documentos2.html">Resoluciones</a></li>
               <li><a href="https://cteub-certifica.vercel.app/" target="_blank" rel="noopener noreferrer">Certificados</a></li>
               <li><a href="documentos4.html">Calendario Académico</a></li>
@@ -853,12 +835,12 @@
     <section class="quick" id="tramites">
       <h2 class="section-title">Accesos rápidos</h2>
       <div class="quick-grid">
-        <a class="quick-card" href="escalafon1.html"><i class="bi bi-graph-up-arrow"></i><strong>Ascenso de Categoría</strong><span>Requisitos y proceso</span></a>
+        <a class="quick-card" href="escalafon1.html"><i class="bi bi-piggy-bank"></i><strong>Aportes Voluntarios</strong><span>Información y formas de aportar</span></a>
         <a class="quick-card" href="escalafon3.html"><i class="bi bi-signpost-split"></i><strong>Guía de Trámites</strong><span>Paso a paso para tus gestiones</span></a>
         <a class="quick-card" href="escalafon2.html"><i class="bi bi-journal-text"></i><strong>Normativas</strong><span>Leyes, decretos y reglamentos</span></a>
         <a class="quick-card" href="https://cteub-certifica.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="bi bi-patch-check"></i><strong>Certificados</strong><span>Verifica o solicita el tuyo</span></a>
         <a class="quick-card" href="documentos4.html"><i class="bi bi-calendar-event"></i><strong>Calendario Académico</strong><span>Fechas importantes</span></a>
-        <a class="quick-card" href="servicios.html"><i class="bi bi-house-heart"></i><strong>Servicios al afiliado</strong><span>Casa de campo, recreación y más</span></a>
+        <a class="quick-card" href="servicio1.html"><i class="bi bi-house-heart"></i><strong>Servicios al afiliado</strong><span>Casa de Campo</span></a>
       </div>
     </section>
 
@@ -954,10 +936,6 @@
     </div>
   </footer>
 
-  <!-- Botones flotantes -->
-  <button class="float-btn float-top" id="toTop" type="button" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
-  <a class="float-btn float-wa" href="https://wa.me/59169942970?text=Hola%20C.T.E.U.B.%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><i class="bi bi-whatsapp"></i></a>
-
   <script>
     document.addEventListener("DOMContentLoaded", () => {
 
@@ -1036,17 +1014,14 @@
       const isMobile = () => window.innerWidth <= 1024;
 
       /* =====================================================
-         HEADER: efecto al hacer scroll + botón "arriba"
+         HEADER: efecto al hacer scroll
       ===================================================== */
       const header = $("#mainHeader");
-      const toTop = $("#toTop");
       const onScroll = () => {
         header.classList.toggle("is-scrolled", window.scrollY > 50);
-        toTop.classList.toggle("show", window.scrollY > 600);
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
-      toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
       /* =====================================================
          MENÚ: hamburguesa, dropdowns y submenús
