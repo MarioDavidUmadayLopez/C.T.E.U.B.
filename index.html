@@ -1,275 +1,1311 @@
-<!DOCTYPE html> <!--vrs 5, compatible para Chrome, Firefox y Edge-->
-<html lang="es-BO"> <!--Idioma y Región-->
+<!DOCTYPE html>
+<html lang="es-BO">
 
-  <head> <!--Metadatos: no se ven pero son escenciales (SEO - Título- Fuentes y Estilos)-->
-    <meta charset="UTF-8">  <!--habilitando emojis, ñ, tildes..-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--Escala responsive para móviles-->
-    <!--SEO-->
-    <meta name="description" content="Portal oficial de la Confederación de Trabajadores de la Educación Urbana de Bolivia"> <!--para buscadores web-->
-    <title>CTEUB | Confederación de Trabajadores de Educación Urbana de Bolivia</title> <!--titulo pestaña-->
-    
-    <!--Favicon-->  
-    <link rel="icon" href="logocteub.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="logocteub.ico">
-    
-    
-    <link rel="stylesheet" href="index.css"><!--CSS Principal-->
-  
-    <!-- Agregando Librerias BootStrap (CSS)-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> <!--(Vinc Redes Sociales)-->
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7b0000">
 
-  <body> <!--Cuerpo del Código visible-->
+  <!-- SEO -->
+  <title>CTEUB | Confederación de Trabajadores de Educación Urbana de Bolivia</title>
+  <meta name="description" content="Portal oficial de la Confederación de Trabajadores de la Educación Urbana de Bolivia">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CTEUB | Portal Oficial">
+  <meta property="og:description" content="Noticias, escalafón, servicios y documentos de la Confederación de Trabajadores de la Educación Urbana de Bolivia.">
+  <meta property="og:locale" content="es_BO">
 
-    <!-- HEADER: |Bloque Principal: Logo - Menú - Botón - Buscador -->
-<header id="mainHeader">
-  <div class="header-container">
-    
-    <!-- LOGO -->
+  <!-- Favicon -->
+  <link rel="icon" href="logocteub.ico" type="image/x-icon">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Datos estructurados (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Confederación de Trabajadores de la Educación Urbana de Bolivia (CTEUB)",
+    "alternateName": "C.T.E.U.B.",
+    "logo": "Logocteub.png",
+    "sameAs": [
+      "https://www.facebook.com/cteuboficial/",
+      "https://www.tiktok.com/@cteubbolivia",
+      "https://www.youtube.com/@C.T.E.U.B.CONFEDERACION",
+      "https://www.instagram.com/cteub_bolivia/"
+    ]
+  }
+  </script>
+
+  <style>
+    /* =====================================================
+       1. BASE
+    ===================================================== */
+    :root {
+      --header-height: 88px;
+
+      --hero-bg1: #7b0000;
+      --hero-bg2: #a50000;
+      --hero-bg3: #c40000;
+      --hero-bg4: #d36b2c;
+
+      --gold: #d4af37;
+      --btn-bg: #ffd700;
+      --btn-hover-bg: #e5c300;
+      --red: #e30613;
+      --dark: #0b0b0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-height);
+    }
+
+    body {
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--dark);
+      color: #fff;
+      line-height: 1.5;
+    }
+
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    :focus-visible { outline: 3px solid var(--btn-bg); outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute; left: 12px; top: -60px;
+      background: var(--btn-bg); color: #111; font-weight: 700;
+      padding: 10px 16px; border-radius: 8px; z-index: 10000001;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 70px; height: 4px;
+      margin: 14px auto 0;
+      background: var(--gold);
+      border-radius: 4px;
+    }
+
+    /* =====================================================
+       2. HEADER
+    ===================================================== */
+    #mainHeader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 8, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 999999;
+      isolation: isolate;
+      overflow: visible;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+    #mainHeader.is-scrolled {
+      background: rgba(0, 0, 0, .9);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .6);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo { height: 56px; transition: height .35s ease; }
+    #mainHeader.is-scrolled .logo { height: 42px; }
+
+    .logo-container, .compulsas-wrapper, .menu-toggle { flex-shrink: 0; }
+
+    /* Menú principal */
+    .nav { flex: 1; display: flex; justify-content: center; min-width: 0; }
+    .menu { display: flex; gap: 26px; align-items: center; }
+
+    .menu-item { position: relative; padding-bottom: 6px; }
+
+    .menu-item > a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 6px;
+      display: inline-block;
+      transition: color .25s ease, transform .25s ease;
+    }
+    .menu-item > a:hover { color: var(--gold); transform: translateY(-2px); }
+
+    /* Submenús */
+    .submenu {
+      position: absolute;
+      top: 100%; left: 0;
+      min-width: 220px;
+      background: rgba(15, 15, 15, 0.97);
+      backdrop-filter: blur(10px);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: max-height .35s ease, opacity .25s ease, transform .25s ease;
+    }
+    .submenu, .more-menu, .compulsas-menu { z-index: 1000000; }
+
+    .submenu li a {
+      display: block;
+      padding: 10px 20px;
+      color: #fff;
+      font-weight: 500;
+      font-size: .92rem;
+      text-decoration: none;
+      transition: background .3s, color .3s;
+    }
+    .submenu li a:hover {
+      background: linear-gradient(90deg, rgba(255,215,0,.15), rgba(255,215,0,.35));
+      color: #ffd700;
+    }
+
+    /* Botón "Más" */
+    .more-wrapper { position: relative; padding-bottom: 6px; }
+    .more-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: transparent; border: none;
+      color: #fff; font-weight: 600; font-size: 16px; font-family: inherit;
+      padding: 12px 6px; cursor: pointer;
+    }
+    .more-btn:hover { color: var(--gold); }
+    .arrow { font-size: 12px; transition: transform .25s ease; }
+
+    .more-menu {
+      position: absolute;
+      top: 100%; left: 0;
+      min-width: 180px;
+      background: #0b0b0b;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: max-height .35s ease, opacity .25s ease, transform .25s ease;
+    }
+    .more-menu li a {
+      display: block; padding: 12px 18px;
+      color: #e0d0d0; text-decoration: none;
+    }
+    .more-menu li a:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+    /* Botón Compulsas */
+    .compulsas-wrapper { position: relative; }
+    .compulsas-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #d4af37, #b08b2e);
+      color: #111; font-weight: 700; font-size: 15px; font-family: inherit;
+      border: none; border-radius: 999px;
+      padding: 10px 18px; cursor: pointer;
+    }
+    .compulsas-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 200px;
+      background: #f4f1ea;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: max-height .3s ease, opacity .25s ease, transform .25s ease;
+    }
+    .compulsas-menu li a {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 16px;
+      color: #000; font-weight: 600; font-size: 15px;
+      text-decoration: none;
+      transition: background .25s ease;
+    }
+    .compulsas-menu li a:hover { background: rgba(187, 168, 168, .6); }
+
+    /* Estados abiertos */
+    .more-wrapper.is-open .more-menu,
+    .compulsas-wrapper.is-open .compulsas-menu {
+      max-height: 600px; opacity: 1; transform: translateY(0); pointer-events: auto;
+    }
+    .more-wrapper.is-open .arrow,
+    .compulsas-wrapper.is-open .arrow { transform: rotate(180deg); }
+
+    /* Hover de submenús solo en escritorio */
+    @media (min-width: 1025px) {
+      .menu-item.has-submenu:hover > .submenu,
+      .menu-item.has-submenu:focus-within > .submenu {
+        max-height: 500px; opacity: 1; transform: translateY(0); pointer-events: auto;
+      }
+    }
+
+    /* Botón hamburguesa */
+    .menu-toggle {
+      margin-left: auto;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 42px; height: 42px;
+      background: rgba(0, 0, 0, .8);
+      border: 2px solid #5a2a2a;
+      border-radius: 8px;
+      padding: 0 8px;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block; height: 3px; width: 100%;
+      background: #ccc; border-radius: 3px;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* =====================================================
+       3. HERO
+    ===================================================== */
+    .hero-banner {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: var(--header-height);
+    }
+    .hero-overlay {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(120deg, var(--hero-bg1), var(--hero-bg2), var(--hero-bg3), var(--hero-bg4));
+      background-size: 400% 400%;
+      animation: heroGradient 12s ease infinite;
+    }
+    @keyframes heroGradient {
+      0%   { background-position: 0% 50%; }
+      25%  { background-position: 50% 50%; }
+      50%  { background-position: 100% 50%; }
+      75%  { background-position: 50% 100%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .hero-title {
+      font-size: 78px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      text-shadow: 0 0 18px rgba(0, 0, 0, .65);
+    }
+    .hero-subtitle {
+      max-width: 780px;
+      margin: 0 auto 30px;
+      font-size: 24px;
+      font-weight: 500;
+      text-shadow: 0 0 14px rgba(0, 0, 0, .6);
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-btn {
+      display: inline-block;
+      padding: 18px 38px;
+      font-size: 20px; font-weight: 700;
+      color: #111;
+      background: var(--btn-bg);
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 6px 22px rgba(255, 215, 0, .45);
+      transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+    .hero-btn:hover {
+      background: var(--btn-hover-bg);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(255, 215, 0, .65);
+    }
+    .hero-btn.ghost {
+      background: transparent; color: #fff;
+      border: 2px solid rgba(255,255,255,.85);
+      box-shadow: none;
+    }
+    .hero-btn.ghost:hover { background: rgba(255,255,255,.15); box-shadow: none; }
+
+    /* Franja de último comunicado */
+    .alert-strip {
+      background: #1a0000;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 12px 24px;
+      text-align: center;
+      font-size: 15px;
+    }
+    .alert-strip[hidden] { display: none; }
+    .alert-strip a { color: #fff; text-decoration: none; }
+    .alert-strip a:hover { text-decoration: underline; }
+    .alert-strip .tag {
+      background: var(--red); color: #fff;
+      font-weight: 700; font-size: 12px;
+      padding: 3px 10px; border-radius: 999px; margin-right: 10px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* =====================================================
+       4. TRÁMITES RÁPIDOS
+    ===================================================== */
+    .quick { background: #101010; padding: 70px 40px; }
+    .quick-grid {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+    .quick-card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+      background: #171717;
+      border: 1px solid rgba(255,255,255,.08);
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 22px;
+      color: #fff; text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .quick-card i { font-size: 30px; color: var(--gold); }
+    .quick-card strong { font-size: 17px; }
+    .quick-card span { font-size: 14px; color: #aaa; }
+    .quick-card:hover {
+      transform: translateY(-6px);
+      border-top-color: var(--red);
+      box-shadow: 0 12px 30px rgba(0,0,0,.6);
+    }
+
+    /* =====================================================
+       5. NOTICIAS
+    ===================================================== */
+    .news-section { background: var(--dark); padding: 70px 40px; }
+    .news-container {
+      max-width: 1400px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 30px;
+    }
+
+    /* Archivo */
+    .news-sidebar {
+      border-right: 1px solid rgba(255,255,255,.1);
+      padding-right: 20px;
+      position: sticky;
+      top: calc(var(--header-height) + 20px);
+      height: fit-content;
+      max-height: calc(100vh - var(--header-height) - 40px);
+      overflow-y: auto;
+    }
+    .archive-title {
+      background: #111;
+      padding: 12px 16px;
+      font-size: 16px; font-weight: 700;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--red);
+    }
+    .archive-group { margin-bottom: 14px; border: 1px solid rgba(255,255,255,.1); }
+    .archive-year {
+      list-style: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 15px; font-weight: 700;
+      padding: 12px; color: var(--red);
+    }
+    .archive-year::-webkit-details-marker { display: none; }
+    .archive-year::after { content: "▾"; transition: transform .25s ease; }
+    details[open] > .archive-year::after { transform: rotate(180deg); }
+    .archive-list { padding: 0 12px 12px 22px; }
+    .archive-list li { margin-bottom: 4px; }
+    .archive-list a {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      text-decoration: none; color: #ccc; font-size: 14px;
+      padding: 3px 6px; border-radius: 6px;
+      transition: color .25s ease, background .25s ease;
+    }
+    .archive-list a:hover { color: #fff; background: rgba(255,255,255,.06); }
+    .archive-list a.active { color: #111; background: var(--btn-bg); font-weight: 700; }
+    .archive-list a.empty { color: #777; }
+    .archive-list a.future { color: #555; pointer-events: none; }
+    .archive-list .count {
+      font-size: 11px; font-weight: 700;
+      background: var(--red); color: #fff;
+      border-radius: 999px; padding: 1px 8px;
+    }
+
+    /* Barra de búsqueda y filtros */
+    .news-toolbar {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .news-status { font-size: 15px; color: #ccc; }
+    .news-status strong { color: #fff; }
+    .news-status button {
+      background: none; border: none; color: var(--btn-bg);
+      cursor: pointer; font: inherit; text-decoration: underline; margin-left: 8px;
+    }
+    .search-box { position: relative; flex: 0 1 320px; width: 100%; }
+    .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #888; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      background: #151515; color: #fff;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 999px; font-size: 15px; font-family: inherit;
+    }
+    .search-box input::placeholder { color: #777; }
+
+    .news-grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    .news-card {
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,.4);
+      display: flex; flex-direction: column;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .news-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,.6); }
+    .news-card img { width: 100%; height: 180px; object-fit: cover; }
+    .news-card.no-img::before {
+      content: ""; display: block; height: 180px;
+      background: linear-gradient(120deg, var(--hero-bg1), var(--hero-bg3), var(--hero-bg4));
+    }
+    .news-info { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .news-info .category { font-size: 12px; color: #ffd700; font-weight: 700; margin-right: 10px; text-transform: uppercase; }
+    .news-info .date { font-size: 12px; color: #aaa; }
+    .news-info h3 { margin-top: 10px; font-size: 18px; color: #fff; }
+    .news-info p {
+      margin-top: 8px; font-size: 14px; color: #bbb; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .news-card.expanded .news-info p { -webkit-line-clamp: unset; display: block; }
+    .read-more {
+      align-self: flex-start; margin-top: 12px;
+      background: none; border: none; cursor: pointer;
+      color: var(--btn-bg); font: inherit; font-weight: 700; font-size: 14px;
+    }
+    .news-empty {
+      grid-column: 1 / -1;
+      text-align: center; padding: 50px 20px;
+      background: #111; border: 1px dashed rgba(255,255,255,.2);
+      border-radius: 12px; color: #aaa;
+    }
+    .more-news { text-align: center; margin-top: 28px; }
+    .more-news button {
+      background: var(--btn-bg); color: #111;
+      font-weight: 700; font-size: 16px; font-family: inherit;
+      border: none; border-radius: 999px; padding: 12px 30px; cursor: pointer;
+      transition: background .25s ease;
+    }
+    .more-news button:hover { background: var(--btn-hover-bg); }
+
+    /* =====================================================
+       6. AFILIADOS
+    ===================================================== */
+    .afiliados {
+      position: relative;
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, #c29d26c2, #680606);
+      overflow: hidden;
+      color: #adb6be;
+    }
+    .afiliados .section-title { color: #fff; }
+    .afiliados .section-title::after { background: #fff; }
+
+    .afiliados-search { max-width: 380px; margin: 0 auto 2.5rem; }
+    .afiliados-search input { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.3); }
+
+    .afiliados-grid {
+      max-width: 1100px; margin: 0 auto;
+      columns: 3; column-gap: 10px;
+    }
+    .afiliados-grid li { break-inside: avoid; margin-bottom: .75rem; }
+    .afiliados-grid li a, .afiliados-grid li .sin-enlace { text-decoration: none; }
+    .afiliados-grid li span {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+      color: #e1e9f8;
+      transition: color .25s ease;
+    }
+    .afiliados-grid li a span::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 0; height: 2px; background-color: currentColor;
+      transition: width .3s ease;
+    }
+    .afiliados-grid li a:hover span { color: #070414; }
+    .afiliados-grid li a:hover span::after { width: 100%; }
+    .afiliados-grid li .sin-enlace span { opacity: .85; cursor: default; }
+    .afiliados-empty { text-align: center; color: #fff; display: none; }
+
+    .afiliados-footer {
+      margin-top: 3rem; text-align: center;
+      color: #fff; font-size: 1.1rem; letter-spacing: 1px;
+    }
+    .afiliados-footer strong { color: #ffd700; }
+
+    /* =====================================================
+       7. CONTACTO
+    ===================================================== */
+    .contact { background: #101010; padding: 80px 40px; }
+    .contact-wrap {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px;
+    }
+    .contact-info h3 { font-size: 22px; margin-bottom: 12px; }
+    .contact-info p { color: #bbb; margin-bottom: 18px; }
+    .contact-info a.wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: #06240f; font-weight: 700;
+      text-decoration: none; padding: 12px 22px; border-radius: 999px;
+    }
+    .contact-form {
+      background: #171717; border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px; padding: 26px;
+      display: grid; gap: 14px;
+    }
+    .contact-form label { font-size: 14px; color: #ccc; display: grid; gap: 6px; }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      width: 100%; padding: 11px 14px;
+      background: #0f0f0f; color: #fff;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px; font-size: 15px; font-family: inherit;
+    }
+    .contact-form textarea { min-height: 110px; resize: vertical; }
+    .contact-form button {
+      background: var(--btn-bg); color: #111; font-weight: 700; font-size: 16px;
+      font-family: inherit; border: none; border-radius: 999px; padding: 13px; cursor: pointer;
+    }
+    .contact-form button:hover { background: var(--btn-hover-bg); }
+    .contact-form .hint { font-size: 12px; color: #888; }
+
+    /* =====================================================
+       8. BOTONES FLOTANTES
+    ===================================================== */
+    .float-btn {
+      position: fixed; right: 22px;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,.5);
+      z-index: 900;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .float-btn:hover { transform: scale(1.1); }
+    .float-wa { bottom: 22px; background: #25D366; color: #fff; }
+    .float-top { bottom: 86px; background: #333; color: #fff; opacity: 0; pointer-events: none; }
+    .float-top.show { opacity: 1; pointer-events: auto; }
+
+    /* =====================================================
+       9. FOOTER (diseño conservado)
+    ===================================================== */
+    .footer {
+      background: rgb(3, 3, 26);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 32px;
+      flex-wrap: wrap;
+    }
+    .footer-left {
+      background: #6c6770;
+      color: #ffffff;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      flex: 1;
+      letter-spacing: .5px;
+      border-top-left-radius: 18px;
+      border-bottom-right-radius: 28px;
+    }
+    .footer-right { display: flex; align-items: center; flex-wrap: wrap; }
+    .footer-right a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      margin-left: 12px;
+      font-size: 20px;
+      transition: .3s;
+    }
+    .footer-right a:hover { transform: scale(1.2); background: rgba(255,255,255,.15); }
+
+    .bi-facebook  { color: #1877F2; }
+    .bi-tiktok    { color: #ffffff; }
+    .bi-youtube   { color: #FF0000; }
+    .bi-telegram  { color: #0088cc; }
+    .bi-whatsapp  { color: #25D366; }
+    .bi-instagram { color: #E4405F; }
+
+    /* =====================================================
+       10. RESPONSIVE
+    ===================================================== */
+    @media (max-width: 1024px) {
+      .hero-title { font-size: 60px; }
+      .hero-subtitle { font-size: 20px; }
+      .hero-btn { font-size: 18px; padding: 16px 32px; }
+
+      .menu-toggle { display: flex; }
+
+      .nav {
+        position: absolute;
+        top: 100%; left: 0;
+        width: 100%;
+        background: rgba(0,0,0,.96);
+        max-height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        opacity: 0; pointer-events: none;
+        transform: translateY(-10px);
+        visibility: hidden;
+        transition: opacity .3s ease, transform .3s ease, visibility .3s;
+      }
+      .nav.active { opacity: 1; pointer-events: auto; transform: translateY(0); visibility: visible; }
+
+      .menu { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 14px 20px 20px; background: #111; width: 100%; }
+      .menu-item { padding-bottom: 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+      .menu-item > a, .more-btn { width: 100%; padding: 14px 6px; }
+
+      .submenu, .more-menu {
+        position: static; min-width: 0;
+        box-shadow: none; border-radius: 0;
+        transform: none; background: rgba(255,255,255,.04);
+      }
+      .submenu.open { max-height: 500px; opacity: 1; pointer-events: auto; }
+      .submenu li a { padding-left: 28px; }
+      .more-menu li a { padding-left: 28px; }
+
+      .news-container { grid-template-columns: 1fr; }
+      .news-sidebar {
+        order: 2; position: static; max-height: none;
+        border-right: none; border-top: 1px solid rgba(255,255,255,.1);
+        padding-right: 0; padding-top: 20px;
+      }
+      .news-grid-2x2 { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .news-section, .quick, .contact { padding-left: 20px; padding-right: 20px; }
+      .afiliados-grid { columns: 2; }
+      .footer { flex-direction: column; text-align: center; }
+      .footer-left { width: 100%; }
+      .footer-right { justify-content: center; padding: 12px 0 0; }
+      .footer-right a:first-child { margin-left: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: 46px; }
+      .hero-subtitle { font-size: 18px; }
+      .hero-btn { font-size: 16px; padding: 14px 28px; }
+      .header-container { padding: 0 16px; gap: 10px; }
+      .afiliados-grid { columns: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#noticias">Saltar al contenido</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="mainHeader">
+    <div class="header-container">
+
       <div class="logo-container">
-       <img src="Logocteub.png" alt="Logo" class="logo">
+        <a href="inicio.html" aria-label="Ir al inicio"><img src="Logocteub.png" alt="Logo CTEUB" class="logo"></a>
       </div>
 
-    <!-- NAVEGADOR DEL MENÚ PRINCIPAL -->
-    <nav class="nav">
-      <ul class="menu"> <!--Contenedor del Menú-->
-        <li class="menu-item"><a href="inicio.html">Inicio</a></li>
-        
-        <!--Incorporando Submenus-->
-        <li class="menu-item has-submenu">
-          <a href="escalafon.html">Escalafón</a>
-          <ul class="submenu">
-           <li><a href="escalafon1.html#">Ascenso de Categoria</a></li>
-           <li><a href="escalafon2.html#">Normativas</a></li>
-           <li><a href="escalafon3.html#">Guía de Tramites</a></li>
-           <li><a href="escalafon4.html#">Boletín</a></li>
-          </ul>
-        </li>
+      <nav class="nav" id="mainNav" aria-label="Menú principal">
+        <ul class="menu">
+          <li class="menu-item"><a href="inicio.html">Inicio</a></li>
 
-        <li class="menu-item has-submenu">
-          <a href="servicios.html">Servicios</a>
-          <ul class="submenu">
-           <li><a href="servicio1.html#">Casa de Campo</a></li>
-           <li><a href="servicio2.html#">Centro Recreacional</a></li>
-           <li><a href="servicio2.html#">Personal Suplente</a></li>
-          </ul>
-        </li>
+          <li class="menu-item has-submenu">
+            <a href="escalafon.html">Escalafón</a>
+            <ul class="submenu">
+              <li><a href="escalafon1.html">Ascenso de Categoría</a></li>
+              <li><a href="escalafon2.html">Normativas</a></li>
+              <li><a href="escalafon3.html">Guía de Trámites</a></li>
+              <li><a href="escalafon4.html">Boletín</a></li>
+            </ul>
+          </li>
 
-        <li class="menu-item has-submenu">
-          <a href="documentos.html">Documentos</a>
-          <ul class="submenu">
-            <li><a href="documentos1.html#">Comunicados</a></li>
-            <li><a href="documentos2.html#">Resoluciones</a></li>
-            <li><a href="https://cteub-certifica.vercel.app/">Certificados</a></li>
-            <li><a href="documentos4.html#">Calendario Académico</a></li>
-            <li><a href="documentos5.html#">Propuestas y Aportes</a></li>
-          </ul>
-        </li>
-      
-        <!--Boton MAS Desplegable-->
-        <li class="more-wrapper menu-item" data-ui="dropdown">
-          <button class="more-btn" id="moreToggle">
-           Más <span class="arrow">▾</span>
-          </button>
-          <ul class="more-menu" data-menu>
-           <li><a href="https://www.minedu.gob.bo/">MINEDU</a></li>
-           <li><a href="https://red.minedu.gob.bo/profocom">PROFOCOM</a></li>
-           <li><a href="https://sisep.minedu.gob.bo/portada">SISEP</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
+          <li class="menu-item has-submenu">
+            <a href="servicios.html">Servicios</a>
+            <ul class="submenu">
+              <li><a href="servicio1.html">Casa de Campo</a></li>
+              <li><a href="servicio2.html">Centro Recreacional</a></li>
+              <li><a href="servicio3.html">Personal Suplente</a></li>
+            </ul>
+          </li>
 
-    <!-- BOTÓN COMPULSAS -->
-      <div class="compulsas-wrapper">
-        <button class="compulsas-btn" id="compulsasToggle">
-        Compulsas <span class="arrow">▾</span>
+          <li class="menu-item has-submenu">
+            <a href="documentos.html">Documentos</a>
+            <ul class="submenu">
+              <li><a href="documentos1.html">Comunicados</a></li>
+              <li><a href="documentos2.html">Resoluciones</a></li>
+              <li><a href="https://cteub-certifica.vercel.app/" target="_blank" rel="noopener noreferrer">Certificados</a></li>
+              <li><a href="documentos4.html">Calendario Académico</a></li>
+              <li><a href="documentos5.html">Propuestas y Aportes</a></li>
+            </ul>
+          </li>
+
+          <li class="more-wrapper menu-item" data-dropdown>
+            <button class="more-btn" type="button" aria-expanded="false" aria-haspopup="true">
+              Más <span class="arrow">▾</span>
+            </button>
+            <ul class="more-menu">
+              <li><a href="https://www.minedu.gob.bo/" target="_blank" rel="noopener noreferrer">MINEDU</a></li>
+              <li><a href="https://red.minedu.gob.bo/profocom" target="_blank" rel="noopener noreferrer">PROFOCOM</a></li>
+              <li><a href="https://sisep.minedu.gob.bo/portada" target="_blank" rel="noopener noreferrer">SISEP</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Compulsas -->
+      <div class="compulsas-wrapper" data-dropdown>
+        <button class="compulsas-btn" type="button" aria-expanded="false" aria-haspopup="true">
+          Compulsas <span class="arrow">▾</span>
         </button>
         <ul class="compulsas-menu">
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> La Paz</a></li>
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Tarija</a></li>
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Cochabamba</a></li>
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Santa Cruz</a></li>
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Oruro</a></li>
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Beni</a></li>
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Sucre</a></li>
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Pando</a></li>
-         <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Potosí</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> La Paz</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Tarija</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Cochabamba</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Santa Cruz</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Oruro</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Beni</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Sucre</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Pando</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill"></i> Potosí</a></li>
         </ul>
       </div>
-    
-    <div class="menu-toggle"> <!--Boton Hamburguesa-->
-      <span></span>
-      <span></span>
-      <span></span>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
     </div>
+  </header>
 
-  </div>
-</header>
-
-<!--====================== SECCIÓN DE CONTENIDO ==================-->
-<main>
-<!-- ===================== HERO BANNER PRINCIPAL ===================== -->
-  <section id="heroBanner" class="hero-banner">
-    <div class="hero-overlay"></div> <!-- capa de overlay para contraste -->
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section id="heroBanner" class="hero-banner">
+      <div class="hero-overlay"></div>
       <div class="hero-content">
-       <h1 class="hero-title">C.T.E.U.B.</h1>
-       <p class="hero-subtitle">Portal Oficial de la Confederación de Trabajadores de la Educación Urbana de Bolivia</p>
-       <a href="#afiliados" class="hero-btn">Explorar Afiliados</a>
-      </div>
-    <!-- Si usas un gif pesado, se puede colocar como fondo en CSS -->
-  </section>
-
-<!-- ===================== SECCIÓN NOTICIAS ===================== -->
-
-  <section class="news-section" id="noticias">
-    <div class="news-container">
-<!-- ===== COLUMNA DERECHA: ÍNDICE ===== -->
-      <aside class="news-sidebar">
-        <h3 class="archive-title">ARCHIVOS</h3>
-      
-        <div class="archive-group">
-          <h4 class="archive-year">Gestión 2026</h4>
-          <ul class="archive-list">
-           <li><a href="#">Enero</a></li>
-           <li><a href="#">Febrero</a></li>
-           <li><a href="#">Marzo</a></li>
-           <li><a href="#">Abril</a></li>
-          </ul>
-        </div>
-
-        <div class="archive-group">
-          <h4 class="archive-year">Gestión 2025</h4>
-          <ul class="archive-list">
-           <li><a href="#">Octubre</a></li>
-           <li><a href="#">Diciembre</a></li>
-           <li><a href="#">Noviembre</a></li>
-          </ul>
-        </div>
-      </aside>
-
-      <!-- ===== COLUMNA IZQUIERDA: NOTICIAS ===== -->
-      <div class="news-content">
-        <div class="news-grid news-grid-2x2"> <!-- FILA DE NOTICIAS -->
-          <!-- TARJETA NOTICIA -->
-          <article class="news-card">
-            <img src="noticia1.jpg" alt="Noticia 1">
-            <div class="news-info">
-             <span class="category">Santa Cruz</span>
-             <span class="date">16/03/2026</span>
-             <h3>Conclusión del III Ampliado Nacional Extraordinario</h3>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <img src="noticia2.jpg" alt="Noticia 2">
-            <div class="news-info">
-             <span class="category">Comunicados</span>
-             <span class="date">14/03/2025</span>
-             <h3>Pronunciamiento de la CTEUB frente a la C.N.S.</h3>
-             <h6>CTEUB exige Soluciones a la C.N.S. frente a demandas formales ya presentadas, exponiendo los motivos, en una reunion de emergencia realizada este Sabado 14 de Marzo,2026.</h6>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <img src="noticia3.jpg" alt="Noticia 3">
-            <div class="news-info">
-             <span class="category">Riveralta</span>
-             <span class="date">13/03/2026</span>
-             <h3>Audiencia Pública de Rendición de Cuentas Final-Gestión 2025 de la CNS Riberalta</h3>
-             <h6>Se realizó la Audiencia Pública de Rendición de Cuentas Final-Gestión 2025 de la CNS Riberalta , con la participación de la Prof Sarah Verdugo Olmos  delegada ante  la CSN por la C.T.E.U.B. delegado de la Federación de Maestros Urbanos , control Social, autoridades distritales,  personal medico y administrativo. Durante la audiencia se solicitó transparencia en la gestión de los recursos, seguimiento a empresas con deudas a la CNS Distrital Riberalta , soluciones a temas urgentes como medicamentos, reembolsos y suplencias . Asimismo, se transmitieron los reclamos de los maestros de Riberalta, ante lo cual el personal medico y administrativo de la CNS, asumió el compromiso de trabajar para mejorar y optimizar la atención a los asegurados. Estos espacios de rendición de cuentas fortalecen la transparencia institucional y permiten atender de manera directa las necesidades de los trabajadores de la educación y sus familias.</h6>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <img src="noticia4.jpg" alt="Noticia 4">
-            <div class="news-info">
-             <span class="category">Guayaramerin</span>
-             <span class="date">12/03/2026</span>
-             <h3>Informe CNS</h3>
-             <h6>La prof Sarah Verdugo Olmos, delegada a la C.N.S. de la CTEUB. Sostuvo una reunión con el Dr. Paulo Ricardo Guillen Salvatierra, Agente Distrital de la CNS Guayaramerin, Lic Mery Quispe ejecutiva de Guayaramerin y el directorio, para abordar y coordinar soluciones  a las principales preocupaciones de los asegurados, entre ellos el abastecimiento oportuno de medicamentos, agilización de pagos de suplencias por maternidad, procesos rápidos de los reembolsos de gastos médicos, así como también hay la urgencia de contar con servicio de hemodiálisis.La C.T.E.U.B. reafirma su compromiso de luchar por una atención de humanidad y calidad.</h6>
-            </div>
-          </article>
-
+        <h1 class="hero-title">C.T.E.U.B.</h1>
+        <p class="hero-subtitle">Portal Oficial de la Confederación de Trabajadores de la Educación Urbana de Bolivia</p>
+        <div class="hero-actions">
+          <a href="#afiliados" class="hero-btn">Explorar Afiliados</a>
+          <a href="#contacto" class="hero-btn ghost">Contáctanos</a>
         </div>
       </div>
+    </section>
 
+    <!-- Último comunicado (se completa con JS) -->
+    <div class="alert-strip" id="alertStrip" hidden></div>
+
+    <!-- ===================== TRÁMITES RÁPIDOS ===================== -->
+    <section class="quick" id="tramites">
+      <h2 class="section-title">Accesos rápidos</h2>
+      <div class="quick-grid">
+        <a class="quick-card" href="escalafon1.html"><i class="bi bi-graph-up-arrow"></i><strong>Ascenso de Categoría</strong><span>Requisitos y proceso</span></a>
+        <a class="quick-card" href="escalafon3.html"><i class="bi bi-signpost-split"></i><strong>Guía de Trámites</strong><span>Paso a paso para tus gestiones</span></a>
+        <a class="quick-card" href="escalafon2.html"><i class="bi bi-journal-text"></i><strong>Normativas</strong><span>Leyes, decretos y reglamentos</span></a>
+        <a class="quick-card" href="https://cteub-certifica.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="bi bi-patch-check"></i><strong>Certificados</strong><span>Verifica o solicita el tuyo</span></a>
+        <a class="quick-card" href="documentos4.html"><i class="bi bi-calendar-event"></i><strong>Calendario Académico</strong><span>Fechas importantes</span></a>
+        <a class="quick-card" href="servicios.html"><i class="bi bi-house-heart"></i><strong>Servicios al afiliado</strong><span>Casa de campo, recreación y más</span></a>
+      </div>
+    </section>
+
+    <!-- ===================== NOTICIAS ===================== -->
+    <section class="news-section" id="noticias">
+      <h2 class="section-title">Noticias</h2>
+      <div class="news-container">
+
+        <!-- Archivo por gestión (se genera con JS) -->
+        <aside class="news-sidebar" aria-label="Archivo de noticias">
+          <h3 class="archive-title">ARCHIVOS</h3>
+          <div id="archive"></div>
+        </aside>
+
+        <div class="news-content">
+          <div class="news-toolbar">
+            <p class="news-status" id="newsStatus" aria-live="polite"></p>
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="search" id="newsSearch" placeholder="Buscar noticias…" aria-label="Buscar noticias">
+            </div>
+          </div>
+          <div class="news-grid news-grid-2x2" id="newsGrid"></div>
+          <div class="more-news" id="moreNews" hidden>
+            <button type="button">Ver más noticias</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== AFILIADOS ===================== -->
+  <section class="afiliados" id="afiliados">
+    <h2 class="afiliados-title section-title">Afiliados</h2>
+
+    <div class="search-box afiliados-search">
+      <i class="bi bi-search"></i>
+      <input type="search" id="afiSearch" placeholder="Buscar federación…" aria-label="Buscar federación">
     </div>
-  </section>
-  
-</main>
-<!------------- SECCIÓN AFILIADOS ------------->
-<section class="afiliados">
-    <h2 class="afiliados-title">AFILIADOS</h2>
-    <div class="afiliados-grid">
-        
-        <ul> <!-- COLUMNA 1 -->
-          <li><a href="https://www.facebook.com/groups/2448727375226730" target="_blank" rel="noopener noreferrer"><span>LA PAZ</span></a></li>
-          <li><a href="https://www.facebook.com/groups/645275695262231" target="_blank" rel="noopener noreferrer"><span>ORURO</span></a></li>
-          <li><a href="https://www.facebook.com/profile.php?id=100044012321469" target="_blank" rel="noopener noreferrer"><span>COCHABAMBA</span></a></li>
-          <li><a href="https://www.facebook.com/profile.php?id=100083354170478" target="_blank" rel="noopener noreferrer"><span>POTOSI</span></a></li>
-          <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>TARIJA</span></a></li>
-          <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>SANTA CRUZ</span></a></li>
-          <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>BENI</span></a></li>
-          <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>CHUQUISACA</span></a></li>
-          <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>PANDO</span></a></li>
-          <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>ANDRÉS IBÁÑEZ</span></a></li>
-          <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>UYUNI</span></a></li>
-        </ul>
 
-        <ul> <!-- COLUMNA 2 -->
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>AIQUIQUE</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>ATOCHA</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>CINTIS</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>BALLIVIÁN</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>BERMEJO</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>CHIQUITANIA</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>CORDILLERA</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>RIBERALTA</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>ROBORÉ</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>TUPIZA</span></a></li>
-        </ul>
+    <ul class="afiliados-grid" id="afiGrid"></ul>
+    <p class="afiliados-empty" id="afiEmpty">No se encontraron federaciones.</p>
 
-        <ul> <!-- COLUMNA 3 -->
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>PUERTO SUÁREZ</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>CHACO CHAQUEÑO</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>GUAYARAMERÍN</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>VILLAMONTES</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>VALLEGRANDE</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>VILLAZÓN</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>YACUIBA</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>MAGDALENA</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>NORTE CRUCEÑO</span></a></li>
-         <li><a href="https://www.cteublapaz.org" target="_blank" rel="noopener noreferrer"><span>UNCÍA</span></a></li>
-        </ul>
-
-    </div>
-    
     <div class="afiliados-footer">
-     31 FEDERACIONES Y MÁS DE <strong>25K AFILIADOS</strong>
+      <span data-count="31">31</span> FEDERACIONES Y MÁS DE <strong><span data-count="25">25</span>K AFILIADOS</strong>
     </div>
-    
-</section>
+  </section>
 
-<!------------------------ FOOTER ----------------------->
-<footer class="footer"> 
+  <!-- ===================== CONTACTO ===================== -->
+  <section class="contact" id="contacto">
+    <h2 class="section-title">Contacto y afiliación</h2>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>¿Tienes una consulta o quieres afiliarte?</h3>
+        <p>Escríbenos y el Departamento de Comunicaciones de la C.T.E.U.B. te orientará. También puedes seguirnos en nuestras redes sociales para estar al día con los comunicados.</p>
+        <a class="wa" href="https://wa.me/59169942970?text=Hola%20C.T.E.U.B.%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-whatsapp"></i> WhatsApp +591 69942970
+        </a>
+      </div>
 
-    <div class="footer-left"> <!--IZQ- Derechos Reservados -->
-     <p> Desarrollado por el DEPARTAMENTO DE COMUNICACIONES de la C.T.E.U.B. &copy 2026 - Todos los derechos reservados </p>
+      <form class="contact-form" id="contactForm">
+        <label>Nombre completo
+          <input type="text" name="nombre" required autocomplete="name">
+        </label>
+        <label>Federación
+          <select name="federacion" id="contactFed" required>
+            <option value="">Selecciona tu federación</option>
+          </select>
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" required></textarea>
+        </label>
+        <button type="submit"><i class="bi bi-whatsapp"></i> Enviar por WhatsApp</button>
+        <span class="hint">Al enviar, se abrirá WhatsApp con tu mensaje listo para mandar.</span>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-left">
+      <p>Desarrollado por el DEPARTAMENTO DE COMUNICACIONES de la C.T.E.U.B. &copy; 2026 - Todos los derechos reservados</p>
     </div>
 
-    <div class="footer-right"> <!--Redes Sociales con Prot"noopener noreferrer"-->
-     <a href="https://www.facebook.com/cteuboficial/"target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-     <a href="https://www.tiktok.com/@cteubbolivia?lang=es"target="_blank" rel="noopener noreferrer"aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-     <a href="https://www.youtube.com/@C.T.E.U.B.CONFEDERACION"target="_blank" rel="noopener noreferrer"aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-     <a href="https://www.telegram.com/cteub_bolivia/"target="_blank" rel="noopener noreferrer"aria-label="Instagram Reels"><i class="bi bi-telegram"></i></a>
-     <a href="https://wa.me/59169942970?text=Hola%20C.T.E.U.B.%20quiero%20informaci%C3%B3n"target="_blank" rel="noopener noreferrer"aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-     <a href="https://www.instagram.com/cteub_bolivia/"target="_blank" rel="noopener noreferrer"aria-label="Instagram Reels"><i class="bi bi-instagram"></i></a>
+    <div class="footer-right">
+      <a href="https://www.facebook.com/cteuboficial/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="https://www.tiktok.com/@cteubbolivia?lang=es" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+      <a href="https://www.youtube.com/@C.T.E.U.B.CONFEDERACION" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      <a href="https://t.me/cteub_bolivia" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+      <a href="https://wa.me/59169942970?text=Hola%20C.T.E.U.B.%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://www.instagram.com/cteub_bolivia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
     </div>
+  </footer>
 
-</footer>
+  <!-- Botones flotantes -->
+  <button class="float-btn float-top" id="toTop" type="button" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+  <a class="float-btn float-wa" href="https://wa.me/59169942970?text=Hola%20C.T.E.U.B.%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><i class="bi bi-whatsapp"></i></a>
 
-<!-------------------- SECTOR SCRIPTS ----------------------->    
-    <script src="index.js" defer></script>  <!-- Animaciones JScript)-->
-  </body>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      /* =====================================================
+         DATOS  (aquí se agregan noticias y federaciones)
+      ===================================================== */
+      const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+      const GESTIONES = [2026, 2027];   // Para crear 2028: agregar 2028 aquí
+
+      // date: AAAA-MM-DD  ·  img: ruta de la imagen  ·  text: opcional
+      const NEWS = [
+        {
+          date: "2026-03-16", cat: "Santa Cruz", img: "noticia1.jpg",
+          title: "Conclusión del III Ampliado Nacional Extraordinario",
+          text: ""
+        },
+        {
+          date: "2026-03-14", cat: "Comunicados", img: "noticia2.jpg",
+          title: "Pronunciamiento de la CTEUB frente a la C.N.S.",
+          text: "CTEUB exige soluciones a la C.N.S. frente a demandas formales ya presentadas, exponiendo los motivos en una reunión de emergencia realizada este sábado 14 de marzo de 2026."
+        },
+        {
+          date: "2026-03-13", cat: "Riberalta", img: "noticia3.jpg",
+          title: "Audiencia Pública de Rendición de Cuentas Final-Gestión 2025 de la CNS Riberalta",
+          text: "Se realizó la Audiencia Pública de Rendición de Cuentas Final-Gestión 2025 de la CNS Riberalta, con la participación de la Prof. Sarah Verdugo Olmos, delegada ante la CNS por la C.T.E.U.B., delegados de la Federación de Maestros Urbanos, control social, autoridades distritales, personal médico y administrativo. Durante la audiencia se solicitó transparencia en la gestión de los recursos, seguimiento a empresas con deudas a la CNS Distrital Riberalta y soluciones a temas urgentes como medicamentos, reembolsos y suplencias. Asimismo, se transmitieron los reclamos de los maestros de Riberalta, ante lo cual el personal médico y administrativo de la CNS asumió el compromiso de trabajar para mejorar y optimizar la atención a los asegurados. Estos espacios de rendición de cuentas fortalecen la transparencia institucional y permiten atender de manera directa las necesidades de los trabajadores de la educación y sus familias."
+        },
+        {
+          date: "2026-03-12", cat: "Guayaramerín", img: "noticia4.jpg",
+          title: "Informe CNS",
+          text: "La Prof. Sarah Verdugo Olmos, delegada a la C.N.S. de la CTEUB, sostuvo una reunión con el Dr. Paulo Ricardo Guillén Salvatierra, Agente Distrital de la CNS Guayaramerín, la Lic. Mery Quispe, ejecutiva de Guayaramerín, y el directorio, para abordar y coordinar soluciones a las principales preocupaciones de los asegurados, entre ellos el abastecimiento oportuno de medicamentos, la agilización de pagos de suplencias por maternidad, procesos rápidos de reembolsos de gastos médicos, así como la urgencia de contar con servicio de hemodiálisis. La C.T.E.U.B. reafirma su compromiso de luchar por una atención de humanidad y calidad."
+        }
+      ];
+
+      // url vacía = aún sin enlace (se muestra sin link). Pegar aquí cada enlace real.
+      const FEDERACIONES = [
+        { n: "LA PAZ",         url: "https://www.facebook.com/groups/2448727375226730" },
+        { n: "ORURO",          url: "https://www.facebook.com/groups/645275695262231" },
+        { n: "COCHABAMBA",     url: "https://www.facebook.com/profile.php?id=100044012321469" },
+        { n: "POTOSÍ",         url: "https://www.facebook.com/profile.php?id=100083354170478" },
+        { n: "TARIJA",         url: "" },
+        { n: "SANTA CRUZ",     url: "" },
+        { n: "BENI",           url: "" },
+        { n: "CHUQUISACA",     url: "" },
+        { n: "PANDO",          url: "" },
+        { n: "ANDRÉS IBÁÑEZ",  url: "" },
+        { n: "UYUNI",          url: "" },
+        { n: "AIQUIQUE",       url: "" },
+        { n: "ATOCHA",         url: "" },
+        { n: "CINTIS",         url: "" },
+        { n: "BALLIVIÁN",      url: "" },
+        { n: "BERMEJO",        url: "" },
+        { n: "CHIQUITANIA",    url: "" },
+        { n: "CORDILLERA",     url: "" },
+        { n: "RIBERALTA",      url: "" },
+        { n: "ROBORÉ",         url: "" },
+        { n: "TUPIZA",         url: "" },
+        { n: "PUERTO SUÁREZ",  url: "" },
+        { n: "CHACO CHAQUEÑO", url: "" },
+        { n: "GUAYARAMERÍN",   url: "" },
+        { n: "VILLAMONTES",    url: "" },
+        { n: "VALLEGRANDE",    url: "" },
+        { n: "VILLAZÓN",       url: "" },
+        { n: "YACUIBA",        url: "" },
+        { n: "MAGDALENA",      url: "" },
+        { n: "NORTE CRUCEÑO",  url: "" },
+        { n: "UNCÍA",          url: "" }
+      ];
+
+      const WHATSAPP = "59169942970";
+
+      /* ===== utilidades ===== */
+      const $ = (s, c = document) => c.querySelector(s);
+      const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+      const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const isMobile = () => window.innerWidth <= 1024;
+
+      /* =====================================================
+         HEADER: efecto al hacer scroll + botón "arriba"
+      ===================================================== */
+      const header = $("#mainHeader");
+      const toTop = $("#toTop");
+      const onScroll = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 50);
+        toTop.classList.toggle("show", window.scrollY > 600);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      /* =====================================================
+         MENÚ: hamburguesa, dropdowns y submenús
+      ===================================================== */
+      const toggle = $(".menu-toggle");
+      const nav = $("#mainNav");
+      const dropdowns = $$("[data-dropdown]");
+
+      function closeNav() {
+        nav.classList.remove("active");
+        toggle.classList.remove("active");
+        toggle.setAttribute("aria-expanded", "false");
+        $$(".submenu.open").forEach(s => s.classList.remove("open"));
+      }
+      function closeDropdowns(except) {
+        dropdowns.forEach(d => {
+          if (d !== except) {
+            d.classList.remove("is-open");
+            $("button", d).setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      toggle.addEventListener("click", e => {
+        e.stopPropagation();
+        closeDropdowns();
+        const open = !nav.classList.contains("active");
+        nav.classList.toggle("active", open);
+        toggle.classList.toggle("active", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+
+      dropdowns.forEach(d => {
+        const btn = $("button", d);
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const open = !d.classList.contains("is-open");
+          closeDropdowns(d);
+          d.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      });
+
+      // Submenús en móvil: el primer toque abre/cierra, no navega
+      $$(".menu-item.has-submenu > a").forEach(link => {
+        link.addEventListener("click", e => {
+          if (!isMobile()) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const sub = link.nextElementSibling;
+          $$(".submenu.open").forEach(s => { if (s !== sub) s.classList.remove("open"); });
+          sub.classList.toggle("open");
+        });
+      });
+
+      // Cerrar el menú móvil al elegir un enlace real
+      $$(".nav a").forEach(link => {
+        if (link.matches(".menu-item.has-submenu > a")) return;
+        link.addEventListener("click", () => { closeNav(); closeDropdowns(); });
+      });
+
+      // Clic fuera: cierra dropdowns y menú móvil (si el clic no fue dentro)
+      document.addEventListener("click", e => {
+        closeDropdowns();
+        if (!nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") { closeDropdowns(); closeNav(); }
+      });
+      window.addEventListener("resize", () => { if (!isMobile()) closeNav(); });
+
+      /* =====================================================
+         NOTICIAS + ARCHIVO POR GESTIÓN
+      ===================================================== */
+      const now = new Date();
+      const nowY = now.getFullYear(), nowM = now.getMonth();
+      const PAGE = 4;
+
+      const sorted = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
+      const parts = n => { const [y, m] = n.date.split("-").map(Number); return { y, m: m - 1 }; };
+      const countFor = (y, m) => sorted.filter(n => { const p = parts(n); return p.y === y && p.m === m; }).length;
+      const isFuture = (y, m) => y > nowY || (y === nowY && m > nowM);
+
+      const state = { year: null, month: null, query: "", visible: PAGE };
+
+      const archiveEl = $("#archive");
+      const gridEl = $("#newsGrid");
+      const statusEl = $("#newsStatus");
+      const moreWrap = $("#moreNews");
+
+      function buildArchive() {
+        archiveEl.innerHTML = GESTIONES.map(y => `
+          <details class="archive-group" ${y === nowY ? "open" : ""}>
+            <summary class="archive-year">Gestión ${y}</summary>
+            <ul class="archive-list">
+              ${MESES.map((mes, m) => {
+                const c = countFor(y, m);
+                const cls = isFuture(y, m) ? "future" : (c === 0 ? "empty" : "");
+                return `<li><a href="#noticias" class="${cls}" data-y="${y}" data-m="${m}">
+                  <span>${mes}</span>${c ? `<span class="count">${c}</span>` : ""}</a></li>`;
+              }).join("")}
+            </ul>
+          </details>`).join("");
+      }
+
+      function filtered() {
+        const q = norm(state.query.trim());
+        return sorted.filter(n => {
+          const p = parts(n);
+          if (state.year !== null && (p.y !== state.year || p.m !== state.month)) return false;
+          if (q && !norm(n.title + " " + n.cat + " " + n.text).includes(q)) return false;
+          return true;
+        });
+      }
+
+      function cardHTML(n) {
+        const fecha = new Date(n.date + "T00:00:00").toLocaleDateString("es-BO", { day: "2-digit", month: "2-digit", year: "numeric" });
+        return `
+          <article class="news-card">
+            <img src="${esc(n.img)}" alt="${esc(n.title)}" loading="lazy">
+            <div class="news-info">
+              <span><span class="category">${esc(n.cat)}</span><span class="date">${fecha}</span></span>
+              <h3>${esc(n.title)}</h3>
+              ${n.text ? `<p>${esc(n.text)}</p><button class="read-more" type="button" aria-expanded="false">Leer más</button>` : ""}
+            </div>
+          </article>`;
+      }
+
+      function renderNews() {
+        const list = filtered();
+        const shown = list.slice(0, state.visible);
+
+        gridEl.innerHTML = shown.length
+          ? shown.map(cardHTML).join("")
+          : `<div class="news-empty"><i class="bi bi-inbox" style="font-size:34px"></i><p>No hay noticias publicadas para esta selección.</p></div>`;
+
+        const label = state.year !== null ? `${MESES[state.month]} ${state.year}` : "Últimas noticias";
+        statusEl.innerHTML = `<strong>${label}</strong> · ${list.length} ${list.length === 1 ? "noticia" : "noticias"}` +
+          ((state.year !== null || state.query) ? `<button type="button" id="clearFilters">Ver todas</button>` : "");
+
+        moreWrap.hidden = list.length <= state.visible;
+
+        $$(".archive-list a").forEach(a => {
+          a.classList.toggle("active", state.year !== null && +a.dataset.y === state.year && +a.dataset.m === state.month);
+        });
+      }
+
+      archiveEl.addEventListener("click", e => {
+        const a = e.target.closest(".archive-list a");
+        if (!a || a.classList.contains("future")) return;
+        state.year = +a.dataset.y;
+        state.month = +a.dataset.m;
+        state.visible = PAGE;
+        renderNews();
+      });
+
+      statusEl.addEventListener("click", e => {
+        if (e.target.id === "clearFilters") {
+          state.year = null; state.month = null; state.query = ""; state.visible = PAGE;
+          $("#newsSearch").value = "";
+          renderNews();
+        }
+      });
+
+      $("#newsSearch").addEventListener("input", e => {
+        state.query = e.target.value; state.visible = PAGE; renderNews();
+      });
+
+      $("button", moreWrap).addEventListener("click", () => { state.visible += PAGE; renderNews(); });
+
+      gridEl.addEventListener("click", e => {
+        const btn = e.target.closest(".read-more");
+        if (!btn) return;
+        const card = btn.closest(".news-card");
+        const open = card.classList.toggle("expanded");
+        btn.textContent = open ? "Leer menos" : "Leer más";
+        btn.setAttribute("aria-expanded", String(open));
+      });
+
+      // Si una imagen no carga, se muestra un bloque de color en su lugar
+      gridEl.addEventListener("error", e => {
+        if (e.target.tagName === "IMG") {
+          const card = e.target.closest(".news-card");
+          if (card) card.classList.add("no-img");
+          e.target.remove();
+        }
+      }, true);
+
+      buildArchive();
+      renderNews();
+
+      // Franja del último comunicado
+      const lastCom = sorted.find(n => n.cat === "Comunicados");
+      if (lastCom) {
+        const strip = $("#alertStrip");
+        strip.innerHTML = `<span class="tag">Comunicado</span><a href="#noticias">${esc(lastCom.title)}</a>`;
+        strip.hidden = false;
+      }
+
+      /* =====================================================
+         AFILIADOS: lista + buscador
+      ===================================================== */
+      const afiGrid = $("#afiGrid");
+      afiGrid.innerHTML = FEDERACIONES.map(f => f.url
+        ? `<li data-n="${esc(norm(f.n))}"><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(f.n)}</span></a></li>`
+        : `<li data-n="${esc(norm(f.n))}"><div class="sin-enlace"><span>${esc(f.n)}</span></div></li>`
+      ).join("");
+
+      $("#afiSearch").addEventListener("input", e => {
+        const q = norm(e.target.value.trim());
+        let visible = 0;
+        $$("li", afiGrid).forEach(li => {
+          const show = li.dataset.n.includes(q);
+          li.hidden = !show;
+          if (show) visible++;
+        });
+        $("#afiEmpty").style.display = visible ? "none" : "block";
+      });
+
+      /* =====================================================
+         CONTACTO → WhatsApp
+      ===================================================== */
+      const fedSelect = $("#contactFed");
+      FEDERACIONES.forEach(f => {
+        const o = document.createElement("option");
+        o.value = o.textContent = f.n;
+        fedSelect.appendChild(o);
+      });
+
+      $("#contactForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const d = new FormData(e.target);
+        const msg = `Hola C.T.E.U.B., soy ${d.get("nombre")} (Federación: ${d.get("federacion")}).\n${d.get("mensaje")}`;
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      });
+
+      /* =====================================================
+         CONTADORES ANIMADOS
+      ===================================================== */
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const counters = $$("[data-count]");
+      if ("IntersectionObserver" in window && !reduce) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            const el = en.target, target = +el.dataset.count, t0 = performance.now(), dur = 1400;
+            const step = t => {
+              const p = Math.min((t - t0) / dur, 1);
+              el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+            io.unobserve(el);
+          });
+        }, { threshold: .6 });
+        counters.forEach(c => io.observe(c));
+      }
+
+    });
+  </script>
+</body>
 </html>
